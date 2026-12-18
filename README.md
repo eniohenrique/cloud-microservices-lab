@@ -4,6 +4,31 @@ Laboratório de arquitetura distribuída com dois serviços HTTP independentes, 
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white) [![CI](https://github.com/eniohenrique/cloud-microservices-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/eniohenrique/cloud-microservices-lab/actions/workflows/ci.yml)
 
+
+## Demonstração online | Live demo
+
+[**Acessar demonstração interativa**](https://enio-henrique-portfolio.enio-henrique12.chatgpt.site/demo.html?project=cloud) · [Portfólio profissional](https://enio-henrique-portfolio.enio-henrique12.chatgpt.site)
+
+Simulador interativo dos três cenários: sucesso, falha transitória com retentativa e indisponibilidade 503. Mostra contadores e trace de eventos com X-Request-ID. Os serviços HTTP reais, Docker e Kubernetes não são implantados nesta demonstração web.
+
+![Screenshot real da demonstração web](docs/demo.jpg)
+
+### Arquitetura da versão web
+
+```mermaid
+flowchart LR
+ A[Seleção de cenário] --> B[Gateway simulado]
+ B --> C[Catalog simulado]
+ C -->|Falha| D[Retentativa simulada]
+ C -->|Sucesso| E[HTTP 200]
+ D -->|Recuperação| E
+ D -->|Falha| F[HTTP 503]
+ E --> G[Trace e métricas]
+ F --> G
+```
+
+A arquitetura original do laboratório está documentada abaixo.
+
 ```mermaid
 flowchart LR
   U[Cliente] --> G[Gateway HTTP]
