@@ -7,7 +7,7 @@ Laboratório de arquitetura distribuída com dois serviços HTTP independentes, 
 
 ## Demonstração online | Live demo
 
-[**Acessar demonstração interativa**](https://enio-henrique-portfolio.enio-henrique12.chatgpt.site/demo.html?project=cloud) · [Portfólio profissional](https://enio-henrique-portfolio.enio-henrique12.chatgpt.site)
+[**Acessar demonstração interativa**](https://eniohenrique.github.io/demo.html?project=cloud) · [Portfólio profissional](https://eniohenrique.github.io)
 
 Simulador interativo dos três cenários: sucesso, falha transitória com retentativa e indisponibilidade 503. Mostra contadores e trace de eventos com X-Request-ID. Os serviços HTTP reais, Docker e Kubernetes não são implantados nesta demonstração web.
 
